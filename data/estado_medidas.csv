@@ -1,6 +1,6 @@
 cod,estado,medidas,valor
-B,Bloqueo financiero,323943,870058009618
-G,Desbloqueo financiero,50756,142879419600
-E,Embargo,8392,51734666800
-D,Desembargo,682,4377327200
+B,Bloqueo financiero,323885,869919159618
+G,Desbloqueo financiero,50814,143018269600
+E,Embargo,8390,51674157200
+D,Desembargo,684,4437836800
 F,Finalización,142,267450800

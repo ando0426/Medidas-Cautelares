@@ -15,16 +15,16 @@ mes,tipo,causal,n
 2026-08,Desbloqueo,Convenio,11
 2026-09,Desbloqueo,Pago,1872
 2026-09,Desbloqueo,Cierre Administrativo,139
-2026-09,Desbloqueo,Ajustes,1
 2026-09,Desbloqueo,Prescripción,1
+2026-09,Desbloqueo,Ajustes,1
 2026-10,Desbloqueo,Pago,1440
 2026-10,Desbloqueo,Cierre Administrativo,212
 2026-10,Desbloqueo,Ajustes,2
 2026-10,Desbloqueo,Convenio,1
 2026-11,Desbloqueo,Pago,931
 2026-11,Desbloqueo,Cierre Administrativo,154
-2026-12,Desbloqueo,Pago,87
-2026-12,Desbloqueo,Cierre Administrativo,11
+2026-12,Desbloqueo,Pago,137
+2026-12,Desbloqueo,Cierre Administrativo,19
 2026-01,Desembargo,Pago,1
 2026-02,Desembargo,Pago,1
 2026-04,Desembargo,Pago,172
@@ -46,4 +46,5 @@ mes,tipo,causal,n
 2026-10,Desembargo,Cierre Administrativo,1
 2026-11,Desembargo,Pago,18
 2026-11,Desembargo,Cierre Administrativo,3
+2026-12,Desembargo,Cierre Administrativo,2
 2026-12,Desembargo,Pago,1
