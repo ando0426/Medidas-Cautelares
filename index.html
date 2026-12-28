@@ -83,6 +83,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-
 .kpis.pers .kpi { padding: 4px 0 4px 14px; }
 .kpis.pers .kpi .val { font-size: 30px; }
 .kpis.pers .kpi .val.money { font-size: 24px; line-height: 1.5; white-space: nowrap; }
+.kpis.fp { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 .split { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--grid); margin-top: 18px; gap: 2px; }
 .split i { display: block; height: 100%; width: 0; transition: width .8s ease; }
 .split i:first-child { background: var(--c1); }
@@ -254,6 +255,46 @@ footer a { color: inherit; }
     <p class="note" style="margin:6px 0 0">* La deuda es capital (impuesto, sanción e interés) más intereses, sin descuentos; el valor de la medida con que se registró el bloqueo suele ser el doble. El tipo de persona se asigna por el documento (NIT = jurídica), porque el campo no está diligenciado en TAXATION SMART. Si una medida tiene varios propietarios, cuenta para cada uno.</p>
   </section>
 
+  <div id="facilidades" style="display:none">
+    <h2 class="sec">Facilidades de pago</h2>
+    <p class="note" id="fp-nota">&nbsp;</p>
+    <div class="grid2">
+      <section class="card">
+        <h3>Solicitudes recibidas</h3>
+        <p class="note">Total de solicitudes y su situación actual.</p>
+        <div class="kpis pers fp">
+          <div class="kpi" style="--accent: var(--c1)"><div class="lbl">Recibidas</div><div class="val" id="fp-rec">—</div></div>
+          <div class="kpi" style="--accent: var(--c2)"><div class="lbl">Pendientes</div><div class="val" id="fp-pen">—</div></div>
+          <div class="kpi" style="--accent: var(--c1)"><div class="lbl">Aprobadas</div><div class="val" id="fp-apr">—</div></div>
+          <div class="kpi"><div class="lbl">Rechazadas</div><div class="val" id="fp-rch">—</div></div>
+        </div>
+        <h3 style="margin-top:24px">Revisión del abogado</h3>
+        <p class="note">Etapa en la que está cada solicitud que sigue en trámite.</p>
+        <div class="tbl-wrap" style="max-height:none">
+          <table>
+            <thead><tr><th>Etapa</th><th>Solicitudes</th></tr></thead>
+            <tbody>
+              <tr><td><b>Pendientes por revisión del abogado</b><div class="note" style="margin:0">Cuota inicial pagada, listas para revisar</div></td><td><b id="fp-abo">—</b></td></tr>
+              <tr><td>Esperando el pago de la cuota inicial<div class="note" style="margin:0">En la etapa de revisión, aún sin pago</div></td><td id="fp-esp">—</td></tr>
+              <tr><td>Por subsanar<div class="note" style="margin:0">Devueltas al contribuyente para corregir</div></td><td id="fp-sub">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin:10px 0 0">Este tablero es público y solo muestra cantidades. El detalle de cada solicitud se consulta por aparte.</p>
+      </section>
+      <section class="card">
+        <h3>Facilidades por estado</h3>
+        <p class="note">Todos los estados de TAXATION SMART, incluidos los que hoy no tienen solicitudes.</p>
+        <div class="tbl-wrap" style="max-height:none">
+          <table>
+            <thead><tr><th>Estado</th><th>Solicitudes</th></tr></thead>
+            <tbody id="tb-facilidades"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <h2 class="sec" id="levantamientos">Levantamientos</h2>
   <section class="card">
     <div class="head-row">
@@ -318,7 +359,7 @@ footer a { color: inherit; }
 
 <footer>
   <span id="pie">Datos agregados. Se actualizan automáticamente cada día.</span>
-  <span>Archivos de datos: <a href="data/levantamientos_diarios.csv">diario</a> · <a href="data/levantamientos_causal_mes.csv">causales</a> · <a href="data/estado_medidas.csv">estados</a> · <a href="data/personas_bloqueo.csv">personas</a></span>
+  <span>Archivos de datos: <a href="data/levantamientos_diarios.csv">diario</a> · <a href="data/levantamientos_causal_mes.csv">causales</a> · <a href="data/estado_medidas.csv">estados</a> · <a href="data/personas_bloqueo.csv">personas</a> · <a href="data/facilidades.json">facilidades</a></span>
 </footer>
 
 <script>
@@ -365,8 +406,10 @@ footer a { color: inherit; }
     d3.csv('data/levantamientos_causal_mes.csv' + v),
     d3.csv('data/estado_medidas.csv' + v),
     d3.json('data/corte.json' + v).catch(() => null),
-    d3.csv('data/personas_bloqueo.csv' + v).catch(() => [])
-  ]).then(([diario, causal, estado, corte, personas]) => {
+    d3.csv('data/personas_bloqueo.csv' + v).catch(() => []),
+    d3.json('data/facilidades.json' + v).catch(() => null)
+  ]).then(([diario, causal, estado, corte, personas, facilidades]) => {
+    S.facilidades = facilidades;
     S.personas = personas.map((r) => ({ tipo: r.tipo, personas: +r.personas || 0, placas: +r.placas || 0, capital: +r.capital || 0, intereses: +r.intereses || 0 }));
     S.diario = diario.map((r) => ({ dia: String(r.dia).slice(0, 10), desbloqueos: +r.desbloqueos || 0, desembargos: +r.desembargos || 0 }))
       .sort((a, b) => a.dia.localeCompare(b.dia));
@@ -450,6 +493,7 @@ footer a { color: inherit; }
     });
 
     renderPersonas();
+    renderFacilidades();
     redraw();
     renderDia();
   }
@@ -478,6 +522,35 @@ footer a { color: inherit; }
     requestAnimationFrame(() => {
       document.getElementById('pb-bar-nat').style.width = (pn * 100) + '%';
       document.getElementById('pb-bar-jur').style.width = (pj * 100) + '%';
+    });
+  }
+
+  // ---------- Facilidades de pago ----------
+  // [código, nombre, grupo]: p = pendiente, a = aprobada, r = rechazada, o = otro cierre
+  const EST_FAC = [
+    ['SLC', 'Solicitud', 'p'], ['PPCI', 'Pendiente de pago de la cuota inicial', 'p'], ['RVSD', 'Por revisar', 'p'], ['SBS', 'Por subsanar', 'p'],
+    ['APB', 'Aprobada', 'a'], ['APL', 'Aplicada', 'a'], ['FNL', 'Finalizada', 'o'],
+    ['RCH', 'Rechazada', 'r'], ['ANL', 'Anulada', 'o'], ['RVC', 'Revocada', 'o'], ['RVS', 'Reversada', 'o']
+  ];
+  function renderFacilidades() {
+    const F = S.facilidades;
+    if (!F || !F.estados) return;
+    document.getElementById('facilidades').style.display = '';
+    const conocidos = EST_FAC.map((e) => e[0]);
+    const filas = EST_FAC.concat(Object.keys(F.estados).filter((c) => !conocidos.includes(c)).map((c) => [c, c, 'o']));
+    const n = (c) => +F.estados[c] || 0;
+    const grupo = (g) => d3.sum(filas.filter((e) => e[2] === g), (e) => n(e[0]));
+    const rev = F.revision || {};
+    setV('fp-rec', fN(F.recibidas)); setV('fp-pen', fN(grupo('p'))); setV('fp-apr', fN(grupo('a'))); setV('fp-rch', fN(grupo('r')));
+    setV('fp-abo', fN(rev.lista_abogado || 0)); setV('fp-esp', fN(rev.esperando_pago || 0)); setV('fp-sub', fN(rev.subsanacion || 0));
+    const cuando = new Date(F.corte).toLocaleString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' });
+    document.getElementById('fp-nota').textContent = 'Solicitudes del portal desde noviembre de 2026, sin los registros de prueba. Corte: ' + cuando;
+    const tb = document.getElementById('tb-facilidades'); tb.textContent = '';
+    filas.forEach(([cod, nombre, g]) => {
+      const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'), pill = document.createElement('span');
+      pill.className = 'pill ' + (g === 'p' ? 'on' : g === 'a' ? 'off' : 'n');
+      pill.textContent = nombre; a.appendChild(pill); b.textContent = fN(n(cod));
+      tr.append(a, b); tb.appendChild(tr);
     });
   }
 

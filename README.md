@@ -11,6 +11,7 @@ data/
   levantamientos_causal_mes.csv     ← levantamientos por mes y causal
   estado_medidas.csv                ← medidas en cartera según su estado actual
   personas_bloqueo.csv              ← contribuyentes con bloqueo vigente, por tipo de persona
+  facilidades.json                  ← facilidades de pago por estado y etapa (solo cantidades)
   corte.json                        ← fecha y hora del último corte
 ```
 
@@ -24,6 +25,8 @@ El dashboard **no tiene cifras escritas dentro**: cada vez que alguien lo abre, 
 | `levantamientos_causal_mes.csv` | `mes` (AAAA-MM), `tipo` (Desbloqueo / Desembargo), `causal`, `n` |
 | `estado_medidas.csv` | `cod` (B, E, G, D, F, I), `estado`, `medidas`, `valor` |
 | `personas_bloqueo.csv` | `tipo` (Natural / Jurídica), `personas`, `placas`, `capital`, `intereses` |
+
+`facilidades.json` contiene `corte`, `recibidas`, `revision` (`lista_abogado`, `esperando_pago`, `subsanacion`) y `estados` (cantidad por código: SLC, PPCI, RVSD, SBS, APB, APL, FNL, RCH, ANL, RVC, RVS). No incluye los registros de prueba. Este repositorio es público: no se deben subir nombres, documentos ni placas.
 
 Los indicadores dependen de estos códigos de estado: `B` bloqueo, `E` embargo, `G` desbloqueo, `D` desembargo.
 
