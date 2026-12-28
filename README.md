@@ -59,6 +59,10 @@ python -m http.server 8000
 
 y abre `http://localhost:8000`.
 
+## Años
+
+Los archivos guardan la fecha completa de cada registro y conservan todo el histórico desde 2026. El dashboard toma el año en curso de la fecha del corte y muestra un selector de año cuando hay más de uno. Las medidas vigentes, las personas con bloqueo y las facilidades de pago muestran la cartera de hoy y no dependen del año. Para abrir un año concreto: `?anio=2026` al final del enlace.
+
 ## Actualización diaria
 
 Una tarea programada de Claude consulta TAXATION SMART cada mañana, regenera los cuatro CSV y `corte.json`, y hace commit a este repositorio. GitHub Pages vuelve a publicar solo.
