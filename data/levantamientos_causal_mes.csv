@@ -27,6 +27,7 @@ mes,tipo,causal,n
 2026-12,Desbloqueo,Cierre Administrativo,2153
 2026-12,Desbloqueo,Pago,1071
 2026-12,Desbloqueo,Ajustes,4
+2027-01,Desbloqueo,Pago,4
 2026-01,Desembargo,Pago,1
 2026-02,Desembargo,Pago,1
 2026-04,Desembargo,Pago,172
@@ -51,3 +52,5 @@ mes,tipo,causal,n
 2026-12,Desembargo,Prescripción,241
 2026-12,Desembargo,Cierre Administrativo,32
 2026-12,Desembargo,Pago,22
+2027-01,Desembargo,Pago,3
+2027-01,Desembargo,Cierre Administrativo,1
